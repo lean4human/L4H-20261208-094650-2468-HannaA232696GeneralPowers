@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-094650-2468-HannaA232696GeneralPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the unique normalized formal power series satisfying\n\n$$A(0)=1,\\qquad A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right).$$\n\nThe signed integer terms of OEIS A232696 are the exponential coefficients\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nDoes the following congruence hold throughout the indicated range?\n\n$$2^k\\mid a(n)\\qquad(k>1,\\ n\\ge 8k-6).$$\n\nThe EXAMPLE on sums of residues uses this congruence with $k$ as the index and $n$ as the exponent. The last line under CONJECTURES in COMMENTS prints $n\\ge 8n-6$. With the sequence offset $0$, that printed inequality holds only at $n=0$, where $a(0)=1$. The OEIS history retains both formulations through revision #11.",
+          "title": "Hanna’s power-of-two divisibility conjecture for OEIS A232696",
+          "value": "The bound asks when every subsequent coefficient vanishes modulo $2^k$. The cases $k=2$ and $k=3$ recover the separate cutoffs $10$ and $18$ in the same entry. A uniform bound would also give a finite cutoff for the sums of residues in the EXAMPLE."
+        },
+        "zh": {
+          "statement": "令 $A(x)\\in\\mathbb Q[[x]]$ 为满足下列方程的唯一归一化形式幂级数。\n\n$$A(0)=1,\\qquad A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right).$$\n\nOEIS A232696 的各项为如下带符号的整数指数生成函数系数。\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\n下列同余是否对所列范围内的全部下标和指数成立？\n\n$$2^k\\mid a(n)\\qquad(k>1,\\ n\\ge 8k-6).$$\n\nEXAMPLE 的余数和段落使用该同余，其中 $k$ 是下标，$n$ 是指数。COMMENTS 中 CONJECTURES 的末行印作 $n\\ge 8n-6$。数列从下标 $0$ 开始，所印不等式只在 $n=0$ 时成立，而 $a(0)=1$。OEIS 修订历史至第 11 版保留了这两种表述。",
+          "title": "Hanna 关于 OEIS A232696 的 2 的幂整除猜想",
+          "value": "该界刻画对模 $2^k$ 而言后续系数从何处起全为零。$k=2$ 和 $k=3$ 给出同一条目单列的阈值 $10$ 和 $18$。统一的界也将给出 EXAMPLE 中余数和的有限截断位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "EXAMPLE, “SUMS OF TERM RESIDUES MODULO 2^n,” first sentence, “Given a(k) == 0 (mod 2^n) for k>=(8*n-6) for n>1”. NAME defines A. COMMENTS under CONJECTURES has the differing threshold.",
+        "path": "README.md",
+        "prior_credit": "Hanna’s revision #2 includes the congruence in EXAMPLE and the differing inequality in FORMULA. Revision #10 moves the conjectures to COMMENTS, and revision #11 approves that edit. The EXAMPLE supplies the index and exponent for this target. The inspected revisions contain no explicit correction of the COMMENTS line. TrureTuring’s HannaA232696Congruences.result proves integrality, the separate modulo 2 assertion, and the k=2 case of this target.",
+        "revision": "e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
+        "sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d"
+      },
+      "state": "preparing",
+      "target_digest": "9bd94704d05ea3763fa43a2e8f4138fcd8e4f579e549a447a71023339afd47cc"
+    }
+  }
 }
