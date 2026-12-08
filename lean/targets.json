@@ -24,6 +24,30 @@
           "value": "该界刻画对模 $2^k$ 而言后续系数从何处起全为零。$k=2$ 和 $k=3$ 给出同一条目单列的阈值 $10$ 和 $18$。统一的界也将给出 EXAMPLE 中余数和的有限截断位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at zero. The least exponent in the claim is 2, with the inclusive first index 10. For exponent 3 the inclusive first index is 18. For admissible k, natural subtraction agrees with integer subtraction in the cutoff.",
+        "correspondence": {
+          "conclusion": "The exponential coefficients have a simultaneous integral representation, whose nth entry is divisible by 2^k at every index and exponent in the stated range.",
+          "correspondence": "The normalized solution predicate uses formal differentiation, inverse and zero-constant substitution. The existential integer sequence agrees coefficientwise through the rational cast. Rename the EXAMPLE index k to n and its exponent n to k to obtain the quantified Lean inequalities.",
+          "definitions": "A is the normalized formal power series over ℚ. Its signed exponential coefficient at n is n! times the ordinary coefficient of x^n. Congruence to zero is divisibility in ℤ.",
+          "hypotheses": "A(0) = 1 and the formal derivative satisfies A'(x) = A(x/A'(x)). The index and exponent are natural numbers, and the congruence is tested at k > 1 and n ≥ 8k − 6.",
+          "reviewer": "site-review-gWHTl8WVV8ApQrs4HiKbihoofEJIViEwj48vY5cUe2Y",
+          "scope": "The EXAMPLE premise determines the general statement. The final COMMENTS inequality prints n ≥ 8n − 6 and the frozen statement records that variant. The modulo 4 and modulo 8 statements are the k = 2 and k = 3 instances. Parity at n ≥ 4 is separately stated.",
+          "source_statement": "OEIS A232696 revision 11, NAME, OFFSET and the first sentence under EXAMPLE, SUMS OF TERM RESIDUES MODULO 2^n. The history identifies Paul D. Hanna as the author of the additions in revision 2."
+        },
+        "dependencies": "Mathlib formal derivative, inverse and substitution, the factorial normalization and integer divisibility. The fixed HannaEGFMachinery provides existence and uniqueness and HannaA232696Congruences.result supplies the k = 2 instance.",
+        "domains": "Rational formal power series, signed integer exponential coefficients, natural indices and exponents.",
+        "evidence": {
+          "audit_sha256": "8e69bac28f99b9685b4de738a8ab4984b339a38081bd3c9aeb875c0c3d00e104",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd9a27ef4c50f08f78384ea7a99207d67dafd34db1b7ff42fc7b5f6dbc032582"
+        },
+        "nonvacuity": "The normalized rational solution exists and is unique by the fixed triangular recurrence. Constant coefficients give A'(0) = 1 and the substitution argument has constant term zero.",
+        "preparer": "site-publication-e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
+        "reviewer": "site-review-gWHTl8WVV8ApQrs4HiKbihoofEJIViEwj48vY5cUe2Y",
+        "source_sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d",
+        "target_digest": "9bd94704d05ea3763fa43a2e8f4138fcd8e4f579e549a447a71023339afd47cc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
         "sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bd94704d05ea3763fa43a2e8f4138fcd8e4f579e549a447a71023339afd47cc"
     }
   }
