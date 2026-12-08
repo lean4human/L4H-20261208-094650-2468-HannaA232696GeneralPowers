@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$A(0)=1,\\qquad A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right).$$",
+      "id": "normalized-series",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = A.subst (X * (derivative (R := ℚ) A)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=n!\\,[x^n]A(x).$$",
+      "id": "exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$2^k\\mid a(n)\\qquad(k>1,\\ n\\ge 8k-6).$$",
+      "id": "divisibility-range",
+      "lean_fragment": "∀ k n : ℕ, 1 < k → 8 * k - 6 ≤ n → (2 : ℤ) ^ k ∣ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
+  "reading": {
+    "en": {
+      "contribution": "For every exponent k > 1, all signed exponential coefficients at indices n ≥ 8k − 6 are claimed to be divisible by 2^k.",
+      "credit": "Paul D. Hanna introduced both the EXAMPLE and the general congruence line in revision 2 of OEIS A232696 on November 28, 2013. The approved revision 11 retains those readings. TrureTuring proves integrality, the separately stated parity claim and the k = 2 instance.",
+      "motivation": "A cutoff for the coefficients modulo each power of two would make the sum of the individual residues in Hanna’s EXAMPLE finite.",
+      "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the unique normalized formal power series satisfying\n\n$$A(0)=1,\\qquad A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right).$$\n\nThe signed integer terms of OEIS A232696 are the exponential coefficients\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\nDoes the following congruence hold throughout the indicated range?\n\n$$2^k\\mid a(n)\\qquad(k>1,\\ n\\ge 8k-6).$$\n\nThe EXAMPLE on sums of residues uses this congruence with $k$ as the index and $n$ as the exponent. The last line under CONJECTURES in COMMENTS prints $n\\ge 8n-6$. With the sequence offset $0$, that printed inequality holds only at $n=0$, where $a(0)=1$. The OEIS history retains both formulations through revision #11.",
+      "title": "Hanna’s power-of-two divisibility conjecture for OEIS A232696"
+    },
+    "zh": {
+      "contribution": "猜想对每个整数指数 k > 1 及每个下标 n ≥ 8k − 6，带符号的指数生成函数系数都能被 2^k 整除。",
+      "credit": "Paul D. Hanna 于 2013 年 11 月 28 日在 OEIS A232696 第 2 版同时录入 EXAMPLE 与一般同余式。获准的第 11 版保留两种写法。TrureTuring 证明了整数性、单列的奇偶猜想和 k = 2 的情形。",
+      "motivation": "如果每个二次幂模数都存在统一给定的截断位置，Hanna 在 EXAMPLE 中逐项取余后的和便是有限和。",
+      "statement": "令 $A(x)\\in\\mathbb Q[[x]]$ 为满足下列方程的唯一归一化形式幂级数。\n\n$$A(0)=1,\\qquad A'(x)=A\\!\\left(\\frac{x}{A'(x)}\\right).$$\n\nOEIS A232696 的各项为如下带符号的整数指数生成函数系数。\n\n$$a(n)=n!\\,[x^n]A(x).$$\n\n下列同余是否对所列范围内的全部下标和指数成立？\n\n$$2^k\\mid a(n)\\qquad(k>1,\\ n\\ge 8k-6).$$\n\nEXAMPLE 的余数和段落使用该同余，其中 $k$ 是下标，$n$ 是指数。COMMENTS 中 CONJECTURES 的末行印作 $n\\ge 8n-6$。数列从下标 $0$ 开始，所印不等式只在 $n=0$ 时成立，而 $a(0)=1$。OEIS 修订历史至第 11 版保留了这两种表述。",
+      "title": "Hanna 关于 OEIS A232696 的 2 的幂整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-094650-2468-HannaA232696GeneralPowers",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at zero. The least exponent in the claim is 2, with the inclusive first index 10. For exponent 3 the inclusive first index is 18. For admissible k, natural subtraction agrees with integer subtraction in the cutoff.",
+    "correspondence": {
+      "conclusion": "The exponential coefficients have a simultaneous integral representation, whose nth entry is divisible by 2^k at every index and exponent in the stated range.",
+      "correspondence": "The normalized solution predicate uses formal differentiation, inverse and zero-constant substitution. The existential integer sequence agrees coefficientwise through the rational cast. Rename the EXAMPLE index k to n and its exponent n to k to obtain the quantified Lean inequalities.",
+      "definitions": "A is the normalized formal power series over ℚ. Its signed exponential coefficient at n is n! times the ordinary coefficient of x^n. Congruence to zero is divisibility in ℤ.",
+      "hypotheses": "A(0) = 1 and the formal derivative satisfies A'(x) = A(x/A'(x)). The index and exponent are natural numbers, and the congruence is tested at k > 1 and n ≥ 8k − 6.",
+      "reviewer": "site-review-gWHTl8WVV8ApQrs4HiKbihoofEJIViEwj48vY5cUe2Y",
+      "scope": "The EXAMPLE premise determines the general statement. The final COMMENTS inequality prints n ≥ 8n − 6 and the frozen statement records that variant. The modulo 4 and modulo 8 statements are the k = 2 and k = 3 instances. Parity at n ≥ 4 is separately stated.",
+      "source_statement": "OEIS A232696 revision 11, NAME, OFFSET and the first sentence under EXAMPLE, SUMS OF TERM RESIDUES MODULO 2^n. The history identifies Paul D. Hanna as the author of the additions in revision 2."
+    },
+    "dependencies": "Mathlib formal derivative, inverse and substitution, the factorial normalization and integer divisibility. The fixed HannaEGFMachinery provides existence and uniqueness and HannaA232696Congruences.result supplies the k = 2 instance.",
+    "domains": "Rational formal power series, signed integer exponential coefficients, natural indices and exponents.",
+    "nonvacuity": "The normalized rational solution exists and is unique by the fixed triangular recurrence. Constant coefficients give A'(0) = 1 and the substitution argument has constant term zero.",
+    "preparer": "site-publication-e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
+    "reviewer": "site-review-gWHTl8WVV8ApQrs4HiKbihoofEJIViEwj48vY5cUe2Y",
+    "source_sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d",
+    "target_digest": "9bd94704d05ea3763fa43a2e8f4138fcd8e4f579e549a447a71023339afd47cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "EXAMPLE, “SUMS OF TERM RESIDUES MODULO 2^n,” first sentence, “Given a(k) == 0 (mod 2^n) for k>=(8*n-6) for n>1”. NAME defines A. COMMENTS under CONJECTURES has the differing threshold.",
+    "path": "README.md",
+    "prior_credit": "Hanna’s revision #2 includes the congruence in EXAMPLE and the differing inequality in FORMULA. Revision #10 moves the conjectures to COMMENTS, and revision #11 approves that edit. The EXAMPLE supplies the index and exponent for this target. The inspected revisions contain no explicit correction of the COMMENTS line. TrureTuring’s HannaA232696Congruences.result proves integrality, the separate modulo 2 assertion, and the k=2 case of this target.",
+    "revision": "e8fb1c4ad2d6ee73ce870aab6e2b6480629c8a07",
+    "sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d"
+  },
+  "source_digest": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d",
+  "sources": {
+    "README.md": {
+      "sha256": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\n/-- The normalized rational formal-series equation from OEIS A232696. -/\ndef hannaA232696IsSolution (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = A.subst (X * (derivative (R := ℚ) A)⁻¹)\n\n/-- The congruence used in the OEIS EXAMPLE on sums of residues,\nwith `n` the coefficient index and `k` the exponent of 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, hannaA232696IsSolution A →\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n      ∀ k n : ℕ, 1 < k → 8 * k - 6 ≤ n → (2 : ℤ) ^ k ∣ a n\n",
+    "state": "preparing",
+    "target_digest": "9bd94704d05ea3763fa43a2e8f4138fcd8e4f579e549a447a71023339afd47cc"
+  },
+  "target_id": "proposition"
+}
