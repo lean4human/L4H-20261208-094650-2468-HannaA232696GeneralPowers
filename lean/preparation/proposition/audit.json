@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner argument has zero constant term. The equation at zero gives derivative constant coefficient one, so its inverse is a formal unit inverse.",
+      "clause": "normalized-series",
+      "conclusion": "Equality of formal series gives the source recurrence coefficient by coefficient.",
+      "definitions": "Substitution at X times the inverse of the formal derivative implements x/A'(x).",
+      "dependencies": "Mathlib power series derivative and unit inversion and the pinned triangular recurrence.",
+      "hypotheses": "constantCoeff A = 1 is exactly the normalization in NAME.",
+      "nonvacuity": "The fixed HannaEGFMachinery constructs a unique series for the reciprocal branch with parameters (0, 1, true).",
+      "quantifiers": "The outer quantifier ranges over all formal series over ℚ and the displayed equation determines the unique normalized one.",
+      "scope_and_credit": "Hanna’s A232696 NAME and revision 2 define this reciprocal branch. A232695 uses x times the fifth power of its derivative in the inner argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET includes n = 0, where a(0) = 1. The example gives a(3) = −1.",
+      "clause": "exponential-coefficients",
+      "conclusion": "The integer sequence is exactly the source sequence under its exponential coefficient convention.",
+      "definitions": "coeff n is the ordinary coefficient and multiplying by n! gives the exponential coefficient. The rational cast preserves each signed integer without ambiguity.",
+      "dependencies": "The frozen factorial normalization definitionally agrees with the upstream eCoeff.",
+      "hypotheses": "A satisfies the normalized reciprocal equation.",
+      "nonvacuity": "The fixed upstream declaration yields integrality at all indices for the existing normalized series.",
+      "quantifiers": "One integer-valued sequence accounts for every coefficient index n in ℕ.",
+      "scope_and_credit": "OEIS A232696 NAME, OFFSET and EXAMPLE give this convention and the signed values. The fixed TrureTuring result proves integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponents 2 and 3 begin at indices 10 and 18. At k > 1 the cutoff involves no truncation from natural subtraction.",
+      "clause": "divisibility-range",
+      "conclusion": "The designated factor divides each coefficient beginning at the inclusive cutoff.",
+      "definitions": "The coefficient is zero modulo 2^k precisely when the integer 2^k divides a(n).",
+      "dependencies": "Natural powers and integer divisibility. The pinned declaration proves exponent 2. The full target quantifies over every larger exponent.",
+      "hypotheses": "The EXAMPLE denotes the index by k and the exponent by n. Renaming them gives the frozen inequalities.",
+      "nonvacuity": "There are indices at and beyond the cutoff for every admissible exponent. The published coefficient a(0) = 1 refutes the separate literal COMMENTS variant at exponent 2.",
+      "quantifiers": "The claim covers every natural k > 1 and every natural n ≥ 8k − 6.",
+      "scope_and_credit": "Hanna’s EXAMPLE in revisions 2 and 11 gives the index-to-exponent relation. Revision 10 moves the distinct printed inequality to COMMENTS and revision 11 approves the move.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd9a27ef4c50f08f78384ea7a99207d67dafd34db1b7ff42fc7b5f6dbc032582",
+  "repository": "lean4human/L4H-20261208-094650-2468-HannaA232696GeneralPowers",
+  "reviewer_operation": "site-review-gWHTl8WVV8ApQrs4HiKbihoofEJIViEwj48vY5cUe2Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, the published translations and Target.lean all preserve the normalized rational formal-series equation, zero-based factorial-normalized signed coefficients and the inclusive cutoff stated in Hanna’s EXAMPLE. Renaming the variables in the source sentence gives k > 1 and n ≥ 8k − 6. The frozen manuscript identifies the different wording in COMMENTS and explains the failure at index zero. The OEIS history credits Hanna with both passages in revision 2 and preserves them through revision 11. The normalized series exists uniquely by the fixed triangular recurrence. The pinned TrureTuring claim certifies integrality and the lower-modulus assertions. The general range remains the source conjecture.",
+  "source_digest": "25f71b22a93043eccbb75accc24ce9a389c490f449abd0e4425e4a38df626f6d",
+  "target_id": "proposition"
+}
